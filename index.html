@@ -250,9 +250,9 @@ const tog=(b,f)=>{b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true
 tog($('tFur'),on=>{fur.forEach(g=>g.visible=on);pick(null);ren.shadowMap.needsUpdate=true;});tog($('tDim'),on=>{dims=on;});
 tog($('tStr'),paint);
 
-let last=0;function frame(now){requestAnimationFrame(frame);const dt=Math.min((now-last)/1000,.05);last=now;
+let last=0;function frame(now){requestAnimationFrame(frame);const dt=Math.min((now-last)/1000,.4);last=now;
  if(fly){const k=Math.min((now-fly.t)/fly.d,1),s=k*k*(3-2*k);cam.position.lerpVectors(fly.a,fly.b,s);if(k===1)fly=null;need();}
- if(inside&&keys.size){if(keys.has('L'))yaw+=1.5*dt;if(keys.has('R'))yaw-=1.5*dt;const f=(keys.has('F')?1:0)-(keys.has('B')?1:0);if(f){fly=null;walk(new T.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)).multiplyScalar(f*1.7*dt));}aim();}
+ if(inside&&keys.size){if(keys.has('L'))yaw+=1.5*dt;if(keys.has('R'))yaw-=1.5*dt;const f=(keys.has('F')?1:0)-(keys.has('B')?1:0);if(f){fly=null;for(let q=dt;q>0;q-=.03)walk(new T.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)).multiplyScalar(f*1.7*Math.min(q,.03)));}aim();}
  if(dirty){dirty=false;idle=now+140;ren.render(sc,cam);for(const l of labs)put(l.d,l.p,dims&&!inside);put(tag,tagP,!!sel);}
  else if(idle&&now>idle){idle=0;comp.render();}}
 addEventListener('resize',size);
