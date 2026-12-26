@@ -77,6 +77,7 @@ h1{font-family:var(--serif);font-weight:500!important;letter-spacing:.02em}
 #grid button{all:unset;cursor:pointer;display:block;min-width:0}#grid button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 #grid img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;background:#1b1e22}#grid .sheet{object-fit:contain;background:#fff}
 #grid span{display:block;padding-top:9px;font-size:14px}
+.cred{margin:28px 0 0;font-size:12px;color:#f2f1ee99}.cred a{color:inherit}
 #big{position:fixed;inset:0;z-index:70;background:#000;display:grid;place-items:center;padding:56px 12px 64px}
 #big img{max-width:100%;max-height:100%;min-height:0;object-fit:contain}
 #big p{position:absolute;bottom:14px;left:16px;margin:0;font:14px var(--sans);color:#f2f1ee}#big p a{color:var(--hot);margin-left:14px}
@@ -111,12 +112,13 @@ h1{font-family:var(--serif);font-weight:500!important;letter-spacing:.02em}
 </div>
 <div id="photo" role="img" aria-label="Living room"><span>Living room</span></div>
 </section>
-<section id="gal" lang="en" dir="ltr" hidden><div class="top"><h2>Renders, sheets &amp; drawings</h2><button id="galX">Close</button></div><div id="grid"></div></section>
+<section id="gal" lang="en" dir="ltr" hidden><div class="top"><h2>Renders, sheets &amp; drawings</h2><button id="galX">Close</button></div><div id="grid"></div><p class="cred">Recliner model: <a href="https://sketchfab.com/3d-models/leather-recliner-couch-284a1e2522404c72bcd28b2e92c4850e" target="_blank" rel="noopener">Leather Recliner Couch</a> by R-LAB, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, recoloured.</p></section>
 <div id="big" lang="en" dir="ltr" hidden><img alt=""><p></p><div><button id="bP" aria-label="Previous">←</button><button id="bN" aria-label="Next">→</button><button id="bX" aria-label="Close">✕</button></div></div>
 <div id="load" hidden><p id="loadT">Loading the apartment</p><i></i></div>
 <script type="module">
 import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
@@ -131,11 +133,11 @@ const VIEWS=[
 {id:'kitchen',n:'Kitchen',p:[-.42,1.95,1.62],l:[-2.15,3.5,.92]},
 {id:'kids',n:'Kids’ bedroom',p:[-4.05,6.85,1.65],l:[-2.3,4.5,.62],m:[-1.6,4.85,.75]},
 {id:'balcony',n:'Kids’ balcony',p:[-4.2,6.0,1.6],l:[-4.22,10.6,1.25]},
-{id:'master',n:'Master bedroom',p:[1.0,7.45,1.6],l:[-2.2,9.5,.8]},
+{id:'master',n:'Master bedroom',p:[.8,8.22,1.55],l:[-2.8,9.45,.85]},
 {id:'living',n:'Living room',p:[1.9,4.1,1.55],l:[3.1,9,1.0]},
 {id:'hall',n:'Entrance & dining',p:[.7,.3,1.6],l:[1.6,4.2,1.0]},
-{id:'bath',n:'Bathroom',p:[-.66,1.5,1.62],l:[-1.75,.55,.72]}];
-const ROOMS=[['Kitchen',-1.5,3.0],['Kids’ bedroom',-2.9,5.9],['Master bedroom',-.7,9.0],['Balcony',-4.2,8.8],['Living room',3.05,8.1],['Entrance',1.75,.55],['Bathroom',-1.3,.95],['Hallway',.65,6.4],['Balcony',-.6,11.4],['Balcony',2.3,11.2]];
+{id:'bath',n:'Bathroom',p:[-.55,1.27,1.6],l:[-1.75,.3,.8]}];
+const ROOMS=[['Kitchen',-1.5,3.0],['Kids’ bedroom',-2.9,5.9],['Master bedroom',-.7,9.0],['Balcony',-4.2,8.8],['Living room',3.05,8.1],['Entrance',1.75,.55],['Bathroom',-1.3,.95],['Hallway',.65,6.75],['Balcony',-.6,11.4],['Balcony',2.3,11.2]];
 
 // ---------- small textures drawn here, 1 tile = real size in metres
 const rnd=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(77);
@@ -154,6 +156,9 @@ const glass=mk('glass',0xdff0f5,{roughness:.05,transparent:true,opacity:.2,depth
 mk('AES Floor',0xcfc4b2);mk('wood',0xffffff,{map:wood,roughness:.55});mk('tile',0xffffff,{map:floorTile,roughness:.4});mk('out',0xffffff,{map:outTile});
 const C={'Plinth':[0x45474a],'Kitchen White':[0xefece4,.6],'Kitchen Front':[0x7f9486,.55],'Kitchen Front Upper':[0xf0eadc,.55],'Black':[0x2b2b2c,.5],'White Gloss':[0xf8f8f6,.25],'White Matt':[0xf1ece2,.6],'Ceramic':[0xffffff,.18],'Oak Dark':[0x80593a,.6],'Linen White':[0xf6f1e8,1],'Pillow':[0xfffdf8,1],'Lamp Shade':[0xffedcc,1],'Wardrobe':[0xd9ccb7,.65],'Wardrobe Front':[0xece3d2,.6],'Screen':[0x0e1013,.15],'Black Glass':[0x141517,.12],'Counter Stone':[0xeae6dd,.3],'Leather':[0x9a5f3c,.5],'Plant':[0x4f7a45,.55]};
 for(const k in C)mk('AES '+k,C[k][0],{roughness:C[k][1]??.9});
+// structure in bare concrete, so the columns and the drop beam read as real elements
+const conc=tex(512,512,[2.2,2.2],(g,w,h)=>{g.fillStyle='#989187';g.fillRect(0,0,w,h);for(let i=0;i<420;i++){const x=rnd()*w,y=rnd()*h,q=8+rnd()*60,c=rnd()<.5?'92,86,78':'190,184,174',a=.05+rnd()*.09;for(const dx of[-w,0,w])for(const dy of[-h,0,h]){const X=x+dx,Y=y+dy;if(X+q<0||X-q>w||Y+q<0||Y-q>h)continue;const v=g.createRadialGradient(X,Y,0,X,Y,q);v.addColorStop(0,`rgba(${c},${a})`);v.addColorStop(1,`rgba(${c},0)`);g.fillStyle=v;g.fillRect(X-q,Y-q,2*q,2*q);}}for(let i=0;i<260;i++){g.fillStyle=`rgba(70,64,58,${rnd()*.35})`;g.beginPath();g.arc(rnd()*w,rnd()*h,.4+rnd()*1.3,0,7);g.fill();}});
+for(const k of['AES Column Concrete','beam'])mk(k,0xffffff,{map:conc,roughness:.95});
 M['AES Plant'].side=T.DoubleSide;M['AES Lamp Shade'].emissive.set(0xffd9a0);M['AES Lamp Shade'].emissiveIntensity=.35;
 for(const[k,c]of Object.entries({'Sage Fabric':0x93a88e,'Terracotta Fabric':0xc4744f,'Blue Fabric':0x6f8fa6,'Mustard Fabric':0xe0ab48,'Teal Fabric':0x5f9f9b,'Rug Light':0xe6d9c2,'Rug Teal':0x8dbab4,'Rug Terracotta':0xc4805f,'Sofa Fabric':0xb3a48f,'Sofa Cushion':0xcabda9}))mk('AES '+k,c,{map:cloth,roughness:1});
 mk('AES Oak',0xffffff,{map:oak,roughness:.6});mk('AES Splash Tile',0xffffff,{map:splash,roughness:.3});
@@ -191,12 +196,19 @@ function build(list){for(const e of list){const g=new T.Group();g.userData=e;for
  root.add(g);if(FUR.test(e.c))fur.push(g);if(e.c==='Ceilings'){ceil=g;g.traverse(o=>{if(o.isMesh)o.receiveShadow=false;});}}
  M.ceiling.side=T.DoubleSide;}
 
+// the recliner is a ready-made model: "Leather Recliner Couch" by R-LAB (rakshaan), CC BY 4.0, recoloured
+async function recliner(){const e={c:'Furniture',n:'Recliner'},s=(await new GLTFLoader().loadAsync('recliner.glb')).scene,g=new T.Group();g.userData=e;s.updateMatrixWorld(true);const b=new T.Box3().setFromObject(s),k=1.08/(b.max.y-b.min.y),c=b.getCenter(new T.Vector3());
+ const m=new T.Matrix4().makeTranslation(3.5,0,-9.8).multiply(new T.Matrix4().makeRotationY(208*Math.PI/180)).multiply(new T.Matrix4().makeScale(k,k,k)).multiply(new T.Matrix4().makeTranslation(-c.x,-b.min.y,-c.z));
+ s.traverse(o=>{if(!o.isMesh)return;const q=new T.BufferGeometry(),n=o.geometry.attributes.position.count,X=m.clone().multiply(o.matrixWorld),N=new T.Matrix3().getNormalMatrix(X),v=new T.Vector3(),P3=new Float32Array(n*3),N3=new Float32Array(n*3),U=new Float32Array(n*2);for(let i=0;i<n;i++){v.fromBufferAttribute(o.geometry.attributes.position,i).applyMatrix4(X).toArray(P3,i*3);v.fromBufferAttribute(o.geometry.attributes.normal,i).applyMatrix3(N).normalize().toArray(N3,i*3);U[i*2]=o.geometry.attributes.uv.getX(i);U[i*2+1]=o.geometry.attributes.uv.getY(i);}q.setAttribute('position',new T.BufferAttribute(P3,3));q.setAttribute('normal',new T.BufferAttribute(N3,3));q.setAttribute('uv',new T.BufferAttribute(U,2));q.setIndex(o.geometry.index);
+  o.material.metalness=0;o.material.metalnessMap=null;const w=new T.Mesh(q,o.material);w.castShadow=w.receiveShadow=true;w.userData.e=e;g.add(w);solid.push(w);picks.push(w);});
+ const old=root.children.find(x=>x.userData.n==='AES Recliner');if(old){g.visible=old.visible;root.remove(old);fur.splice(fur.indexOf(old),1);for(const l of[solid,picks])for(let i=l.length;i--;)if(l[i].userData.e===old.userData)l.splice(i,1);}root.add(g);fur.push(g);ren.shadowMap.needsUpdate=true;need();}
+
 // ---------- drawing on demand: quick frame while moving, soft contact shadows when still
 let dirty=true,idle=0,cur=VIEWS[0],inside=false,yaw=0,pitch=0,fly=null;
 const need=()=>{dirty=true;};ctl.addEventListener('change',need);
 function size(){const w=innerWidth,h=innerHeight;ren.setSize(w,h);comp.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));comp.setSize(w,h);cam.aspect=w/h;fov();need();}
 function fov(){const wide=inside?86:40,a=cam.aspect;let v=2*Math.atan(Math.tan(wide*Math.PI/360)/Math.max(a,.01))*180/Math.PI;if(inside)v=Math.min(Math.max(v,46),84);else v=a>1?34:Math.min(v*1.05,68);cam.fov=v;cam.updateProjectionMatrix();}
-function light(){sc.background.set(inside?0xb5d3e4:0xd3d0ca);led.visible=inside;ceil&&ceil.traverse(o=>{if(o.isMesh)o.castShadow=inside;});if(ceil)ceil.visible=inside;sun.position.copy(inside?P(6.5,20,11):P(9,-4,17));sun.intensity=inside?4.2:2.6;hemi.intensity=inside?1.35:.75;sc.environmentIntensity=inside?.62:.42;ren.shadowMap.needsUpdate=true;need();}
+function light(){sc.background.set(inside?0xb5d3e4:0xd3d0ca);led.visible=inside;for(const k of['AES Column Concrete','beam'])M[k].color.set(inside?0xffffff:0x8f8b85);ceil&&ceil.traverse(o=>{if(o.isMesh)o.castShadow=inside;});if(ceil)ceil.visible=inside;sun.position.copy(inside?P(6.5,20,11):P(9,-4,17));sun.intensity=inside?4.2:2.6;hemi.intensity=inside?1.35:.75;sc.environmentIntensity=inside?.62:.42;ren.shadowMap.needsUpdate=true;need();}
 function aim(){cam.rotation.order='YXZ';cam.rotation.set(pitch,yaw,0);need();}
 function go(v,push){cur=v;const was=inside;inside=v.id!=='all';document.body.classList.toggle('in',inside);ctl.enabled=!inside;fov();
  if(inside){cam.position.copy(P(...v.p));const d=P(...(cam.aspect<.8&&v.m||v.l)).sub(cam.position);yaw=Math.atan2(-d.x,-d.z);pitch=Math.atan2(d.y,Math.hypot(d.x,d.z));aim();}
@@ -238,7 +250,7 @@ addEventListener('resize',size);
 const bar=document.querySelector('#load i');
 async function load(){const r=await fetch('model.json');if(!r.ok)throw Error(r.status);const rd=r.body.getReader(),b=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;b.push(value);n+=value.length;bar.style.setProperty('--p',Math.min(96,n/MODEL_BYTES*100)+'%');}
  const list=JSON.parse(await new Blob(b).text());
- build(list);size();const f=()=>VIEWS.find(v=>v.id===location.hash.slice(1))||VIEWS[0];go(f());addEventListener('hashchange',()=>go(f()));ready=true;$('load').hidden=true;requestAnimationFrame(frame);}
+ build(list);await recliner().catch(e=>console.error(e));size();const f=()=>VIEWS.find(v=>v.id===location.hash.slice(1))||VIEWS[0];go(f());addEventListener('hashchange',()=>go(f()));ready=true;$('load').hidden=true;requestAnimationFrame(frame);}
 let ready=false;
 // ---------- cover and gallery
 const SHOTS=[['living','Living room'],['corner','Recliner & lit wall'],['dining','Dining & entrance'],['kitchen','Kitchen'],['master','Master bedroom'],['kids','Kids’ bedroom'],['bath','Bathroom'],['plan3d','3D plan'],['sheet','Floor plan']];let at=0,back=null;
@@ -250,7 +262,7 @@ addEventListener('keydown',e=>{if(!$('big').hidden){if(e.key==='Escape')shut();i
 $('start').onclick=()=>{$('intro').hidden=true;if(ready)go(VIEWS.find(v=>v.id==='hall'));else{$('load').hidden=false;history.replaceState(null,'','#hall');}};
 $('home').onclick=()=>{keys.clear();$('intro').hidden=false;$('start').focus();};
 if(VIEWS.some(v=>'#'+v.id===location.hash)){$('intro').hidden=true;$('load').hidden=false;}
-const MODEL_BYTES=835525;
+const MODEL_BYTES=843221;
 load().catch(e=>{$('load').hidden=!$('intro').hidden;$('loadT').textContent='The model did not load. Please open the link again.';bar.hidden=true;console.error(e);});
 </script>
 </body>
