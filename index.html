@@ -253,7 +253,7 @@ async function load(){const r=await fetch('model.json');if(!r.ok)throw Error(r.s
  build(list);await recliner().catch(e=>console.error(e));size();const f=()=>VIEWS.find(v=>v.id===location.hash.slice(1))||VIEWS[0];go(f());addEventListener('hashchange',()=>go(f()));ready=true;$('load').hidden=true;requestAnimationFrame(frame);}
 let ready=false;
 // ---------- cover and gallery
-const SHOTS=[['living','Living room'],['corner','Recliner & lit wall'],['dining','Dining & entrance'],['kitchen','Kitchen'],['master','Master bedroom'],['kids','Kids’ bedroom'],['bath','Bathroom'],['plan3d','3D plan'],['sheet','Floor plan']];let at=0,back=null;
+const SHOTS=[['living','Living room'],['corner','Recliner & lit wall'],['hallway','Hallway'],['dining','Dining & entrance'],['kitchen','Kitchen'],['master','Master bedroom'],['kids','Kids’ bedroom'],['bath','Bathroom'],['plan3d','3D plan'],['sheet','Floor plan']];let at=0,back=null;
 SHOTS.forEach(([f,n],i)=>{const b=document.createElement('button'),m=new Image(),c=document.createElement('span');m.loading='lazy';m.src='img/'+f+'_s.webp';m.alt=n;if(f==='sheet')m.className='sheet';c.textContent=n;b.append(m,c);b.onclick=()=>{back=b;show(i);};$('grid').append(b);});
 function show(i){at=(i+SHOTS.length)%SHOTS.length;const[f,n]=SHOTS[at],m=$('big').querySelector('img'),p=$('big').querySelector('p');m.src='img/'+f+'.webp';m.alt=n;p.textContent=n;$('big').hidden=false;$('bX').focus();}
 const shut=()=>{$('big').hidden=true;$('big').querySelector('img').removeAttribute('src');back?.focus();};$('bX').onclick=shut;$('bP').onclick=()=>show(at-1);$('bN').onclick=()=>show(at+1);$('big').onclick=e=>{if(e.target===$('big'))shut();};
